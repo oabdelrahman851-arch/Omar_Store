@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Omar Sensors Store</title>
+<style>
+  :root {
+    --bg: #f0f2f5;
+    --text: #333;
+    --card-bg: white;
+    --header-bg: #000;
+    --accent: orange;
+    --shadow: rgba(0,0,0,0.15);
+  }
+  body.dark {
+    --bg: #121212;
+    --text: #e0e0e0;
+    --card-bg: #1e1e1e;
+    --header-bg: #000;
+    --shadow: rgba(0,0,0,0.5);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;font-family: Arial, sans-serif;}
+  html{scroll-behavior: smooth;}
+  body{background:var(--bg);color:var(--text);transition:0.5s;overflow-x:hidden;}
+  header{background:var(--header-bg);color:white;padding:10px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;box-shadow:0 4px 12px var(--shadow);}
+  header img.logo{width:90px;border-radius:8px;transition:0.3s;}
+  header img.logo:hover{transform:scale(1.1);}
+  header .controls{display:flex;align-items:center;gap:10px;}
+  header nav a{color:white;margin:0 6px;text-decoration:none;font-weight:bold;font-size:14px;transition:0.3s;}
+  header nav a:hover{color:var(--accent);}
+  .mode-toggle, .lang-toggle{cursor:pointer;font-size:18px;}
+  .hero{
+    background: linear-gradient(rgba(0,0,50,0.7),rgba(0,0,100,0.6)), 
+                url('https://w0.peakpx.com/wallpaper/640/485/HD-wallpaper-happy-birtay-omar-blue-neon-lights-omar-name-creative-omar-happy-birtay-omar-birtay-popular-american-male-names-with-omar-name-omar.jpg') center/cover no-repeat;
+    height:60vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:white;
+  }
+  .hero h2{font-size:36px;margin-bottom:12px;text-shadow: 0 0 15px rgba(0,200,255,0.8);}
+  .hero p{font-size:20px;text-shadow: 0 0 10px black;}
+  section{padding:50px 15px;text-align:center;}
+  #searchBar{margin:25px auto;max-width:90%;}
+  #searchInput{width:100%;padding:14px;font-size:16px;border-radius:12px;border:none;box-shadow:0 6px 15px var(--shadow);outline:none;}
+  .products{display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:20px;}
+  .card{background:var(--card-bg);padding:18px;border-radius:16px;box-shadow:0 8px 25px var(--shadow);transition:all 0.4s;opacity:0;transform:scale(0.9);}
+  .card.show{opacity:1;transform:scale(1);}
+  .card:hover{transform:scale(1.03);}
+  .card img{width:100%;height:200px;object-fit:contain;border-radius:12px;background:#f0f0f0;}
+  .price{color:#0f0;font-weight:bold;font-size:20px;margin:12px 0;}
+  button{padding:10px 20px;background:linear-gradient(var(--accent),#ff8c00);color:white;border:none;cursor:pointer;border-radius:10px;font-size:15px;transition:0.3s;}
+  button:hover{background:linear-gradient(#ff8c00,var(--accent));}
+  #cart{background:var(--card-bg);border-radius:16px;margin:0 auto;max-width:90%;padding:30px;box-shadow:0 8px 25px var(--shadow);}
+  #cart ul{list-style:none;text-align:right;font-size:18px;line-height:2.2;margin:25px 0;}
+  #cart li{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+  #cart .remove-btn{background:red;color:white;border:none;padding:6px 10px;border-radius:8px;cursor:pointer;font-size:13px;}
+  #about .about-content{max-width:900px;margin:0 auto;display:flex;flex-direction:column;align-items:center;}
+  #about img{width:250px;height:250px;object-fit:cover;border-radius:50%;border:4px solid var(--accent);margin-bottom:25px;
+    transition:all 0.6s;animation:float 6s ease-in-out infinite;}
+  #about img:hover{transform:scale(1.15);box-shadow:0 0 40px rgba(255,165,0,0.8);}
+  #about p{font-size:20px;line-height:1.7;margin-bottom:35px;}
+  .contact-box{background:var(--card-bg);padding:25px;border-radius:16px;box-shadow:0 6px 20px var(--shadow);max-width:90%;width:100%;}
+  .contact-box a{color:var(--accent);text-decoration:none;font-size:18px;}
+
+  @keyframes float {
+    0% { transform:translateY(0px); }
+    50% { transform:translateY(-20px); }
+    100% { transform:translateY(0px); }
+  }
+
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    header{flex-direction:column;padding:8px;gap:8px;}
+    header .controls{margin-bottom:8px;gap:8px;}
+    header nav a{font-size:13px;margin:0 5px;}
+    .hero{height:50vh;}
+    .hero h2{font-size:28px;}
+    .hero p{font-size:18px;}
+    section{padding:40px 10px;}
+    .products{grid-template-columns:1fr;}
+    .card{padding:15px;}
+    .card img{height:180px;}
+    button{padding:10px 18px;font-size:14px;}
+    #about img{width:220px;height:220px;}
+    #about p{font-size:18px;}
+    .contact-box{padding:20px;}
+  }
+
+  @media (max-width: 480px) {
+    header img.logo{width:80px;}
+    header nav a{font-size:12px;margin:4px 6px;}
+    .hero h2{font-size:24px;}
+    .hero p{font-size:16px;}
+    #searchInput{padding:12px;font-size:15px;}
+    .card img{height:160px;}
+    .price{font-size:18px;}
+    button{width:100%;padding:12px;font-size:15px;}
+    #cart li{flex-direction:column;align-items:flex-start;gap:8px;}
+    #cart .remove-btn{align-self:flex-end;}
+    #orderBtn{width:100%;}
+    #about img{width:200px;height:200px;}
+    #about p{font-size:16px;}
+    .contact-box{padding:20px;font-size:15px;}
+  }
+</style>
+</head>
+<body>
+<header>
+  <img src="https://w0.peakpx.com/wallpaper/306/230/HD-wallpaper-omar-with-names-horizontal-text-omar-name-blue-neon-lights-with-omar-name.jpg" alt="Omar Logo" class="logo">
+  <div class="controls">
+    <span class="lang-toggle" onclick="toggleLang()">🇺🇸</span>
+    <span class="mode-toggle" onclick="toggleMode()">🌙</span>
+    <nav>
+      <a href="#hero" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+      <a href="#products" data-ar="المنتجات" data-en="Products">المنتجات</a>
+      <a href="#cart" data-ar="السلة" data-en="Cart">السلة</a>
+      <a href="#about" data-ar="عني" data-en="About">عني</a>
+    </nav>
+  </div>
+</header>
+
+<section id="hero" class="hero">
+  <h2 data-ar="مرحباً في متجر عمر للسنسورات والمكونات!" data-en="Welcome to Omar Sensors & Components Store!">مرحباً في متجر عمر للسنسورات والمكونات!</h2>
+  <p data-ar="أقوى تشكيلة Arduino بأسعار نار وجودة مضمونة 100% 🚀🔥" data-en="Best Arduino collection at fire prices & 100% guaranteed quality 🚀🔥">أقوى تشكيلة Arduino بأسعار نار وجودة مضمونة 100% 🚀🔥</p>
+</section>
+
+<section id="products">
+  <h2 data-ar="المنتجات المتاحة" data-en="Available Products" style="font-size:36px;margin-bottom:25px;">المنتجات المتاحة</h2>
+  <div id="searchBar">
+    <input type="text" id="searchInput" placeholder="ابحث باسم السنسور مثل: PIR أو ultrasonic أو gas أو light أو relay...">
+  </div>
+  <div class="products">
+    <div class="card" onclick="addToCart(this)">
+      <img src="https://protosupplies.com/wp-content/uploads/2018/04/HC-SR501-PIR-Motion-Sensing-Module-1.jpg" alt="PIR">
+      <h3 data-ar="PIR Motion Sensor (HC-SR501)" data-en="PIR Motion Sensor (HC-SR501)">PIR Motion Sensor (HC-SR501)</h3>
+      <p data-ar="كشف حركة الإنسان بدقة عالية" data-en="High accuracy human motion detection">كشف حركة الإنسان بدقة عالية</p>
+      <p class="price">$3.5</p>
+      <button data-ar="أضف للسلة" data-en="Add to Cart">أضف للسلة</button>
+    </div>
+    <div class="card" onclick="addToCart(this)">
+      <img src="https://m.media-amazon.com/images/I/61F1PAmbCVL._AC_UF894,1000_QL80_.jpg" alt="IR Receiver">
+      <h3 data-ar="IR Receiver Module (TSOP4838)" data-en="IR Receiver Module (TSOP4838)">IR Receiver Module (TSOP4838)</h3>
+      <p data-ar="استقبال إشارات الريموت كنترول" data-en="Receive remote control signals">استقبال إشارات الريموت كنترول</p>
+      <p class="price">$1.5</p>
+      <button data-ar="أضف للسلة" data-en="Add to Cart">أضف للسلة</button>
+    </div>
+    <div class="card" onclick="addToCart(this)">
+      <img src="https://images.squarespace-cdn.com/content/v1/59b037304c0dbfb092fbe894/1557185784190-F6OMCM0Z53HPFUVYLL8J/front_main.JPG" alt="Ultrasonic">
+      <h3 data-ar="Ultrasonic Sensor (HC-SR04)" data-en="Ultrasonic Sensor (HC-SR04)">Ultrasonic Sensor (HC-SR04)</h3>
+      <p data-ar="قياس المسافة بدقة (2سم - 4م)" data-en="Accurate distance measurement (2cm - 4m)">قياس المسافة بدقة (2سم - 4م)</p>
+      <p class="price">$3</p>
+      <button data-ar="أضف للسلة" data-en="Add to Cart">أضف للسلة</button>
+    </div>
+    <div class="card" onclick="addToCart(this)">
+      <img src="https://arduinomodules.info/wp-content/uploads/Arduino_KY-018_Keyes_photoresistor_module_connection_diagram-1024x552.png" alt="LDR">
+      <h3 data-ar="Light Sensor (LDR Module)" data-en="Light Sensor (LDR Module)">Light Sensor (LDR Module)</h3>
+      <p data-ar="كشف شدة الإضاءة" data-en="Detect light intensity">كشف شدة الإضاءة</p>
+      <p class="price">$2</p>
+      <button data-ar="أضف للسلة" data-en="Add to Cart">أضف للسلة</button>
+    </div>
+    <div class="card" onclick="addToCart(this)">
+      <img src="https://ai.thestempedia.com/wp-content/uploads/2022/07/MQ-2-Gas-Sensor-2.jpg" alt="Gas Sensor">
+      <h3 data-ar="Gas / Smoke Sensor (MQ-2)" data-en="Gas / Smoke Sensor (MQ-2)">Gas / Smoke Sensor (MQ-2)</h3>
+      <p data-ar="كشف الغازات والدخان" data-en="Detect gases and smoke">كشف الغازات والدخان</p>
+      <p class="price">$4</p>
+      <button data-ar="أضف للسلة" data-en="Add to Cart">أضف للسلة</button>
+    </div>
+    <div class="card" onclick="addToCart(this)">
+      <img src="https://projects.arduinocontent.cc/cover-images/2a9dd489-3a70-4928-bf5a-a289106d2f3a.blob" alt="Obstacle">
+      <h3 data-ar="IR Obstacle Avoidance Sensor" data-en="IR Obstacle Avoidance Sensor">IR Obstacle Avoidance Sensor</h3>
+      <p data-ar="كشف العوائق للروبوتات" data-en="Obstacle detection for robots">كشف العوائق للروبوتات</p>
+      <p class="price">$2.5</p>
+      <button data-ar="أضف للسلة" data-en="Add to Cart">أضف للسلة</button>
+    </div>
+    <div class="card" onclick="addToCart(this)">
+      <img src="https://www.makerfabs.com/media/catalog/product/cache/37a884d2c285d7e4de5751d20f249218/d/h/dht11_temperature_humidity_module.jpg" alt="DHT11">
+      <h3 data-ar="DHT11 Temperature & Humidity" data-en="DHT11 Temperature & Humidity">DHT11 Temperature & Humidity</h3>
+      <p data-ar="قياس الحرارة والرطوبة" data-en="Measure temperature and humidity">قياس الحرارة والرطوبة</p>
+      <p class="price">$3</p>
+      <button data-ar="أضف للسلة" data-en="Add to Cart">أضف للسلة</button>
+    </div>
+    <div class="card" onclick="addToCart(this)">
+      <img src="https://lastminuteengineers.com/wp-content/uploads/featuredimages/tutorial-for-controlling-ac-devices-with-one-channel-relay-module-and-arduino.webp" alt="Relay">
+      <h3 data-ar="Relay Module (1 Channel)" data-en="Relay Module (1 Channel)">Relay Module (1 Channel)</h3>
+      <p data-ar="تحكم في أجهزة كهربائية عالية الجهد" data-en="Control high voltage devices">تحكم في أجهزة كهربائية عالية الجهد</p>
+      <p class="price">$2</p>
+      <button data-ar="أضف للسلة" data-en="Add to Cart">أضف للسلة</button>
+    </div>
+    <div class="card" onclick="addToCart(this)">
+      <img src="https://cdn.shopify.com/s/files/1/0300/6424/6919/files/SG90-Servo-Motor_600x600.jpg?v=1617260812" alt="Servo">
+      <h3 data-ar="Servo Motor (SG90)" data-en="Servo Motor (SG90)">Servo Motor (SG90)</h3>
+      <p data-ar="محرك دوران دقيق للروبوتات" data-en="Precise rotation motor for robots">محرك دوران دقيق للروبوتات</p>
+      <p class="price">$3</p>
+      <button data-ar="أضف للسلة" data-en="Add to Cart">أضف للسلة</button>
+    </div>
+    <div class="card" onclick="addToCart(this)">
+      <img src="https://cdn-shop.adafruit.com/970x728/181-06.jpg" alt="LCD">
+      <h3 data-ar="LCD Display 16x2" data-en="LCD Display 16x2">LCD Display 16x2</h3>
+      <p data-ar="شاشة عرض نصوص 16 حرف × 2 سطر" data-en="16x2 text display">شاشة عرض نصوص 16 حرف × 2 سطر</p>
+      <p class="price">$4</p>
+      <button data-ar="أضف للسلة" data-en="Add to Cart">أضف للسلة</button>
+    </div>
+    <div class="card" onclick="addToCart(this)">
+      <img src="http://www.haoyuelectronics.com/Attachment/MFRC-522/RC522_1.jpg" alt="RFID">
+      <h3 data-ar="RFID Module (RC522)" data-en="RFID Module (RC522)">RFID Module (RC522)</h3>
+      <p data-ar="قراءة وكتابة كروت RFID" data-en="Read/write RFID cards">قراءة وكتابة كروت RFID</p>
+      <p class="price">$5</p>
+      <button data-ar="أضف للسلة" data-en="Add to Cart">أضف للسلة</button>
+    </div>
+    <div class="card" onclick="addToCart(this)">
+      <img src="https://content.instructables.com/FWW/17C0/IQLI7VRU/FWW17C0IQLI7VRU.png?auto=webp&fit=bounds&frame=1" alt="Buzzer">
+      <h3 data-ar="Buzzer Module" data-en="Buzzer Module">Buzzer Module</h3>
+      <p data-ar="يصدر صوت تنبيه أو موسيقى" data-en="Emit alert sound or music">يصدر صوت تنبيه أو موسيقى</p>
+      <p class="price">$1.5</p>
+      <button data-ar="أضف للسلة" data-en="Add to Cart">أضف للسلة</button>
+    </div>
+    <div class="card" onclick="addToCart(this)">
+      <img src="https://raw.githubusercontent.com/BasOnTech/Arduino-Beginners-EN/master/E26-4x4-matrix-keypad/E26-4x4-matrix-keypad.png" alt="Keypad">
+      <h3 data-ar="Keypad 4x4" data-en="Keypad 4x4">Keypad 4x4</h3>
+      <p data-ar="لوحة مفاتيح لإدخال أرقام وكلمات سر" data-en="Keyboard for numbers and passwords">لوحة مفاتيح لإدخال أرقام وكلمات سر</p>
+      <p class="price">$3</p>
+      <button data-ar="أضف للسلة" data-en="Add to Cart">أضف للسلة</button>
+    </div>
+    <div class="card" onclick="addToCart(this)">
+      <img src="https://m.media-amazon.com/images/I/51C+7ykfGmL.jpg" alt="OLED">
+      <h3 data-ar="OLED Display 0.96\"" data-en="OLED Display 0.96\"">OLED Display 0.96"</h3>
+      <p data-ar="شاشة OLED عالية الدقة 128x64" data-en="High resolution OLED 128x64">شاشة OLED عالية الدقة 128x64</p>
+      <p class="price">$5</p>
+      <button data-ar="أضف للسلة" data-en="Add to Cart">أضف للسلة</button>
+    </div>
+    <div class="card" onclick="addToCart(this)">
+      <img src="https://m.media-amazon.com/images/I/61fIAm4r6tL._AC_UF894,1000_QL80_.jpg" alt="ESP8266">
+      <h3 data-ar="ESP8266 WiFi Module" data-en="ESP8266 WiFi Module">ESP8266 WiFi Module</h3>
+      <p data-ar="يضيف اتصال واي فاي للمشاريع" data-en="Add WiFi to projects">يضيف اتصال واي فاي للمشاريع</p>
+      <p class="price">$4</p>
+      <button data-ar="أضف للسلة" data-en="Add to Cart">أضف للسلة</button>
+    </div>
+  </div>
+</section>
+
+<section id="cart">
+  <h2 data-ar="🛒 السلة" data-en="🛒 Cart" style="font-size:36px;">🛒 السلة</h2>
+  <ul id="cartItems"></ul>
+  <h3 id="totalText" style="font-size:26px;">الإجمالي: $<span id="total">0</span></h3>
+  <button onclick="order()" id="orderBtn">إتمام الطلب وإرساله على واتساب</button>
+</section>
+
+<section id="about">
+  <h2 data-ar="عني - عمر صاحب المتجر" data-en="About Me - Omar, Store Owner" style="font-size:36px;">عني - عمر صاحب المتجر</h2>
+  <div class="about-content">
+    <img src="https://w0.peakpx.com/wallpaper/640/485/HD-wallpaper-happy-birtay-omar-blue-neon-lights-omar-name-creative-omar-happy-birtay-omar-birtay-popular-american-male-names-with-omar-name-omar.jpg" alt="Omar">
+    <p data-ar="أنا عمر، مهندس إلكترونيات وعاشق Arduino من سنين 🔥<br>عملت مئات المشاريع الذكية والروبوتات.<br>المتجر ده عشان أوفرلكم أحسن سنسورات ومكونات بأرخص الأسعار مع شحن سريع ودعم برمجة مجاني.<br>تواصلوا معايا لأي طلب أو استفسار 😎🚀" data-en="I'm Omar, electronics engineer and Arduino lover for years 🔥<br>Built hundreds of smart projects and robots.<br>This store is to provide you the best sensors and components at the lowest prices with fast shipping and free programming support.<br>Contact me for any order or inquiry 😎🚀">
+    أنا عمر، مهندس إلكترونيات وعاشق Arduino من سنين 🔥<br>عملت مئات المشاريع الذكية والروبوتات.<br>المتجر ده عشان أوفرلكم أحسن سنسورات ومكونات بأرخص الأسعار مع شحن سريع ودعم برمجة مجاني.<br>تواصلوا معايا لأي طلب أو استفسار 😎🚀</p>
+    <div class="contact-box">
+      <p>📞 <a href="tel:01285590979">01285590979</a></p>
+      <p>✉️ <a href="mailto:oabdelrahman851@gmail.com">oabdelrahman851@gmail.com</a></p>
+    </div>
+  </div>
+</section>
+
+<script>
+let cart = [];
+let total = 0;
+let isArabic = true;
+
+const elements = document.querySelectorAll('[data-ar][data-en]');
+const buttons = document.querySelectorAll('button[data-ar][data-en]');
+const navLinks = document.querySelectorAll('header nav a[data-ar][data-en]');
+
+function addToCart(card) {
+  const name = card.querySelector('h3').textContent;
+  const priceText = card.querySelector('.price').textContent;
+  const price = parseFloat(priceText.replace('$', ''));
+  cart.push({name, price});
+  total += price;
+  updateCart();
+  alert(isArabic ? `✅ ${name} تم إضافته للسلة!` : `✅ ${name} added to cart!`);
+}
+
+function removeFromCart(index) {
+  total -= cart[index].price;
+  cart.splice(index, 1);
+  updateCart();
+}
+
+function updateCart() {
+  const cartList = document.getElementById('cartItems');
+  cartList.innerHTML = '';
+  cart.forEach((item, index) => {
+    const li = document.createElement('li');
+    li.innerHTML = `${item.name} - $${item.price} <button class="remove-btn" onclick="removeFromCart(${index})">❌</button>`;
+    cartList.appendChild(li);
+  });
+  document.getElementById('total').textContent = total.toFixed(2);
+  document.getElementById('totalText').innerHTML = (isArabic ? 'الإجمالي: $' : 'Total: $') + `<span id="total">${total.toFixed(2)}</span>`;
+}
+
+function order() {
+  if (cart.length === 0) return alert(isArabic ? 'السلة فاضية!' : 'Cart is empty!');
+  let msg = isArabic ? '🛒 طلب جديد من متجر عمر:\n\n' : '🛒 New order from Omar Store:\n\n';
+  cart.forEach(item => msg += `• ${item.name} - $${item.price}\n`);
+  msg += `\n💰 ${isArabic ? 'الإجمالي' : 'Total'}: $${total.toFixed(2)}\n\n${isArabic ? 'شكراً لثقتك! 🚀' : 'Thank you! 🚀'}`;
+  const whatsappURL = `https://wa.me/201285590979?text=${encodeURIComponent(msg)}`;
+  window.open(whatsappURL, '_blank');
+  cart = []; total = 0; updateCart();
+}
+
+function toggleMode() {
+  document.body.classList.toggle('dark');
+  document.querySelector('.mode-toggle').textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
+}
+
+function toggleLang() {
+  isArabic = !isArabic;
+  document.documentElement.lang = isArabic ? 'ar' : 'en';
+  document.documentElement.dir = isArabic ? 'rtl' : 'ltr';
+  document.querySelector('.lang-toggle').textContent = isArabic ? '🇺🇸' : '🇪🇬';
+
+  elements.forEach(el => el.textContent = el.getAttribute(isArabic ? 'data-ar' : 'data-en'));
+  buttons.forEach(btn => btn.textContent = btn.getAttribute(isArabic ? 'data-ar' : 'data-en'));
+  navLinks.forEach(link => link.textContent = link.getAttribute(isArabic ? 'data-ar' : 'data-en'));
+  document.getElementById('searchInput').placeholder = isArabic ? 'ابحث باسم السنسور مثل: PIR أو ultrasonic أو gas أو light أو relay...' : 'Search by sensor name like: PIR or ultrasonic or gas or light or relay...';
+  document.getElementById('orderBtn').textContent = isArabic ? 'إتمام الطلب وإرساله على واتساب' : 'Complete Order & Send via WhatsApp';
+  updateCart();
+}
+
+document.getElementById("searchInput").addEventListener("input", function() {
+  let filter = this.value.toLowerCase();
+  document.querySelectorAll(".card").forEach(card => {
+    card.classList.toggle("show", card.innerText.toLowerCase().includes(filter));
+  });
+});
+
+window.onload = () => {
+  document.querySelectorAll(".card").forEach((card, i) => {
+    setTimeout(() => card.classList.add("show"), i * 100);
+  });
+  updateCart();
+};
+</script>
+</body>
+</html>
